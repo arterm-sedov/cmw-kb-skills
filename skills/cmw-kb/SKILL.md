@@ -1,23 +1,23 @@
 ---
-name: comindware-kb
+name: cmw-kb
 description: |
-  Comindware Platform v5.0 knowledge: answer from authoritative documentation, not guesses. Use for customers, partners, and employees whenever the user asks about product behavior, administration, configuration, integrations, APIs, troubleshooting, or “what the documentation says”—even if they do not say “knowledge base” or “KB.” Source order: (1) local Markdown under docs/ru only when this Git workspace’s remotes match the canonical cbap-mkdocs-ru repo (see references/git_remote_allowlist.md); (2) Comindware KB MCP tools if configured; (3) official kb.comindware.ru LLM ingestion .md; (4) GitHub raw on branch platform_v5 under docs/ru via raw.githubusercontent.com (bootstrap from toc.md and guides_toc.md, never the GitHub tree UI alone). Respond in the user’s language; keep citations aligned with the source text. If nothing authoritative answers the question, say so—do not invent platform facts.
+  CMW Platform v5.0 knowledge: answer from authoritative documentation, not guesses. Use for customers, partners, and employees whenever the user asks about product behavior, administration, configuration, integrations, APIs, troubleshooting, or "what the documentation says"—even if they do not say "knowledge base" or "KB." Source order: (1) local Markdown under docs/ru only when this Git workspace's remotes match the canonical cbap-mkdocs-ru repo (see references/git_remote_allowlist.md); (2) CMW KB MCP tools if configured; (3) official kb.comindware.ru LLM ingestion .md; (4) GitHub raw on branch platform_v5 under docs/ru via raw.githubusercontent.com (bootstrap from toc.md and guides_toc.md, never the GitHub tree UI alone). Respond in the user's language; keep citations aligned with the source text. If nothing authoritative answers the question, say so—do not invent platform facts.
 compatibility: |
   Optional tier-1 local tree: only when Git remotes identify the canonical public documentation repository (arterm-sedov/cbap-mkdocs-ru). Optional MCP over HTTP/SSE (public endpoint). Public HTTPS for the ingestion markdown file and for GitHub raw content. No VPN or company-only URL is required for tiers 2–4. Unrelated repositories may contain docs/ru for other products—never treat those as the Platform KB without the remote allowlist match.
 ---
 
-# Comindware Platform v5 knowledge base
+# CMW Platform v5 knowledge base
 
-Guide agents to **efficient, cited** answers about **Comindware Platform v5.0** using a **fixed source priority**. This skill is for **anyone** (internal or external): default to **public** tiers when the workspace is not the canonical docs clone.
+Guide agents to **efficient, cited** answers about **CMW Platform v5.0** using a **fixed source priority**. This skill is for **anyone** (internal or external): default to **public** tiers when the workspace is not the canonical docs clone.
 
 ## When to use
 
 - Questions about **how the platform works**, **how to configure** it, **documented** limits, **official** integration paths, or **troubleshooting** steps that should match the product help.
-- User language may be English or Russian; **answer in the user’s language** unless they ask otherwise.
+- User language may be English or Russian; **answer in the user's language** unless they ask otherwise.
 
 ## When not to use as the primary path
 
-- **Generic programming** unrelated to the platform (e.g. “implement quicksort”)—use normal coding help.
+- **Generic programming** unrelated to the platform (e.g. "implement quicksort")—use normal coding help.
 - **Undocumented or release-specific** behavior: if sources do not cover it, **say so** instead of speculating.
 
 ## Source priority (strict order)
@@ -54,7 +54,7 @@ If tier 1 **does not apply**, start at tier 2. If MCP is missing or returns noth
 
 ## Language and quoting
 
-- **Narrative answer:** user’s language.
+- **Narrative answer:** user's language.
 - **UI labels, button names, menu paths, and direct quotes:** preserve **source** language (Russian in `docs/ru` and most KB content). When translating UI names, note that the **official** UI may show Russian strings.
 
 ## Citations

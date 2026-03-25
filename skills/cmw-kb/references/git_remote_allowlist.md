@@ -1,6 +1,6 @@
 # Git remote allowlist — canonical local docs (tier 1)
 
-Tier 1 in `SKILL.md` applies only when the **workspace root** (or documented docs root) is a Git repository and **at least one** remote URL matches the canonical Comindware Platform v5 Russian MkDocs source.
+Tier 1 in `SKILL.md` applies only when the **workspace root** (or documented docs root) is a Git repository and **at least one** remote URL matches the canonical CMW Platform v5 Russian MkDocs source.
 
 ## Canonical repository
 

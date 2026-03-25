@@ -1,51 +1,54 @@
-# Comindware Platform KB agent skills
+# CMW Platform KB agent skills
 
-Agent skills for answering **Comindware Platform v5.0** questions from **authoritative** sources (local canonical docs clone, public MCP, public ingestion markdown, or GitHub raw)—so agents do not guess product behavior.
+**This file is for people.** Coding agents do not load repository READMEs by default. Every **agent-facing** instruction lives in the skill and its references:
 
-## Skills
+- **[skills/cmw-kb/SKILL.md](skills/cmw-kb/SKILL.md)** — source priority, when to use the skill, citations, language rules
+- **[skills/cmw-kb/references/](skills/cmw-kb/references/)** — canonical URLs, Git remote allowlist for local tier, MCP client setup
 
-| Skill | Description |
-|-------|-------------|
-| `comindware-kb` | Source-priority workflow: git-gated local `docs/ru`, MCP KB tools, ingestion `.md`, GitHub raw fallback |
+## What this repo is
 
-## Why this exists
+A small **agent skill** so assistants can answer **CMW Platform v5.0** questions from official paths (local canonical docs when applicable, optional MCP, public ingestion markdown, GitHub raw)—instead of guessing.
 
-Generic web search and model priors are unreliable for **exact** platform behavior, UI paths, and supported configuration. This skill steers agents through a **fixed order** of official or mirror sources and requires **citations** when claiming facts from documentation.
+| For humans | Path |
+|------------|------|
+| Skill package (copy this folder into your agent’s skills dir) | `skills/cmw-kb/` |
 
-## Prerequisites
+## Source repository
 
-- **None required** for tiers 2–4 (public HTTPS and optional MCP).
-- **Tier 1 (local)** applies only when the workspace is a Git clone whose remotes match the canonical documentation repository (see [skills/comindware-kb/references/git_remote_allowlist.md](skills/comindware-kb/references/git_remote_allowlist.md)).
+- **GitHub:** [arterm-sedov/cmw-kb-skills](https://github.com/arterm-sedov/cmw-kb-skills)
 
-## MCP setup (optional, recommended)
+Clone into any directory name you like; only the **remote** URL matters for `git pull` / `git push`.
 
-Configure your agent client to use the Comindware KB MCP server. Step-by-step notes for Cursor-style clients:
+## Installing the skill (for you or your team)
 
-- [skills/comindware-kb/references/mcp_client_setup.md](skills/comindware-kb/references/mcp_client_setup.md)
-
-Canonical URLs (ingestion, GitHub raw) are listed in:
-
-- [skills/comindware-kb/references/urls.md](skills/comindware-kb/references/urls.md)
-
-## Installation
-
-Copy the skill into your agent’s skills directory (same idea as other skill collections):
+Copy the skill folder into wherever your product expects skills (example paths vary by tool):
 
 ```bash
-# Example: Cursor / Claude Code style user skills folder
-cp -r skills/comindware-kb ~/.agents/skills/
+cp -r skills/cmw-kb ~/.agents/skills/
 ```
 
-Or point your tool at the folder containing `SKILL.md` per your product’s skill discovery rules.
+Then ensure your agent discovers that folder per its documentation.
 
-## Quick start (agent)
+## Optional: MCP for Cursor-style clients
 
-1. If this workspace is the **canonical** docs repo (remote allowlist + `docs/ru`), search and read Markdown there first.
-2. Else if **MCP** KB tools are available, read tool schemas and query the KB.
-3. Else **fetch** the public LLM ingestion markdown.
-4. Else **bootstrap** from GitHub **raw** `toc.md` / `guides_toc.md`, then open specific `.md` paths.
+If you want the KB over MCP, configure the server using the human-oriented notes in:
 
-Details are in [skills/comindware-kb/SKILL.md](skills/comindware-kb/SKILL.md).
+- [skills/cmw-kb/references/mcp_client_setup.md](skills/cmw-kb/references/mcp_client_setup.md)
+
+Public URLs (ingestion, GitHub raw) are listed in:
+
+- [skills/cmw-kb/references/urls.md](skills/cmw-kb/references/urls.md)
+
+## Maintenance (optional)
+
+To bulk-replace legacy `comindware-kb*` / `Comindware` prose in **tracked text files** while keeping **`kb.comindware.ru` URLs intact**, run from the repo root:
+
+```bash
+python scripts/apply_cmw_rename.py --dry-run
+python scripts/apply_cmw_rename.py
+```
+
+The script skips its own source file so regex literals stay valid.
 
 ## License
 

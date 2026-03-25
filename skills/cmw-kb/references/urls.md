@@ -1,4 +1,4 @@
-# Canonical URLs — Comindware Platform v5 KB
+# Canonical URLs — CMW Platform v5 KB
 
 Use these in the source-priority workflow from `SKILL.md`.
 
