@@ -7,7 +7,7 @@
 
 ## What this repo is
 
-A small **agent skill** so assistants can answer **CMW Platform v5.0** questions from official paths (local canonical docs when applicable, optional MCP, public ingestion markdown, GitHub raw)—instead of guessing.
+A small **agent skill** so assistants can answer **CMW Platform v5.0** questions from official paths (local canonical docs when applicable, optional MCP, public ingestion markdown, GitHub raw)—instead of guessing. Content is **Markdown instructions only** under `skills/cmw-kb/` (no bundled scripts or executables).
 
 | For humans | Path |
 |------------|------|
@@ -38,17 +38,6 @@ If you want the KB over MCP, configure the server using the human-oriented notes
 Public URLs (ingestion, GitHub raw) are listed in:
 
 - [skills/cmw-kb/references/urls.md](skills/cmw-kb/references/urls.md)
-
-## Maintenance (optional)
-
-To bulk-replace legacy `comindware-kb*` / `Comindware` prose in **tracked text files** while keeping **`kb.comindware.ru` URLs intact**, run from the repo root:
-
-```bash
-python scripts/apply_cmw_rename.py --dry-run
-python scripts/apply_cmw_rename.py
-```
-
-The script skips its own source file so regex literals stay valid.
 
 ## License
 
