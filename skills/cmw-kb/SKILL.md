@@ -84,7 +84,7 @@ If **no** tier provides an answer, say that **authoritative documentation was no
 - For GitHub tier, **toc** files first—avoid downloading the whole tree.
 
 ## Reference index
-
+- [human-search](../human-search/SKILL.md) — external scraping
 - [references/urls.md](references/urls.md) — all canonical URLs
 - [references/git_remote_allowlist.md](references/git_remote_allowlist.md) — when local tier 1 is allowed
 - [references/mcp_client_setup.md](references/mcp_client_setup.md) — MCP client setup and troubleshooting
